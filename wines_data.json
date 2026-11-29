@@ -3240,11 +3240,11 @@
       "vintage": "",
       "grape": "",
       "rating": 94.0,
-      "shelf_price": 150.0,
-      "sale_price": 100.0,
+      "shelf_price": 200.0,
+      "sale_price": 150.0,
       "notes": "טוליפ  סירה רזרב 2019  יין מתיישן מעולה בשיאו",
       "image_url": "/images/wines/טוליפ - טוליפ סירה רזרב 2019.jpg",
-      "out_of_stock": true,
+      "out_of_stock": false,
       "image_version": 1788896127710
     },
     {
@@ -3586,6 +3586,40 @@
       "image_url": "/images/wines/ירושלים - יין מחוזק The Windmill.webp",
       "out_of_stock": false,
       "image_version": 1795277956039
+    },
+    {
+      "id": 218,
+      "name": "כמיסה פטיט סירה ETA",
+      "category": "red",
+      "category_he": "אדום",
+      "winery": "כמיסה",
+      "country": "ישראל",
+      "vintage": "",
+      "grape": "",
+      "rating": 92.0,
+      "shelf_price": 90.0,
+      "sale_price": 80.0,
+      "notes": "פטיט סירה חדש של יקב כמיסה אחד הכורמים הכי טובים בגלילך 2024",
+      "image_url": "/images/wines/כמיסה - כמיסה פטיט סירה ETA.webp",
+      "out_of_stock": false,
+      "image_version": 1795802566219
+    },
+    {
+      "id": 219,
+      "name": "כמיסה אדום מתוק",
+      "category": "sweet",
+      "category_he": "מתוקים",
+      "winery": "כמיסה",
+      "country": "ישראל",
+      "vintage": "",
+      "grape": "",
+      "rating": 93.0,
+      "shelf_price": 155.0,
+      "sale_price": 145.0,
+      "notes": "יין מתוק קברנה סוביניון 15% אלכוהול מעולה",
+      "image_url": "/images/wines/כמיסה - כמיסה אדום מתוק.jpg",
+      "out_of_stock": false,
+      "image_version": 1795802990260
     }
   ],
   "recommended_wine_ids": [
