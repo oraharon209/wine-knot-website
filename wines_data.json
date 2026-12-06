@@ -728,7 +728,7 @@
       "sale_price": 35.0,
       "notes": "לבן/רוזה",
       "image_url": "/images/wines/למברוסקו - למברוסקו איטלקי מוגז.png",
-      "out_of_stock": false,
+      "out_of_stock": true,
       "image_version": 1788896127710
     },
     {
@@ -997,11 +997,11 @@
       "grape": "",
       "rating": 90.0,
       "shelf_price": 70.0,
-      "sale_price": 65.0,
+      "sale_price": 60.0,
       "notes": "טוב V.F.M",
       "image_url": "/images/wines/הרי הגליל - אלון - אלה.jpg",
       "out_of_stock": false,
-      "image_version": 1788896127710
+      "image_version": 1796463024387
     },
     {
       "id": 58,
@@ -1965,8 +1965,8 @@
       "vintage": "",
       "grape": "",
       "rating": 94.0,
-      "shelf_price": 160.0,
-      "sale_price": 145.0,
+      "shelf_price": 150.0,
+      "sale_price": 130.0,
       "notes": "הבלנד האגדי ק.ס  מרלו,סירה,ק.פרנק,פטי וורדו",
       "image_url": "/images/wines/הרי הגליל - יראון.png",
       "out_of_stock": false,
@@ -2552,7 +2552,7 @@
     },
     {
       "id": 149,
-      "name": "גוארירי ריצ'ארדי  2017  3CRU",
+      "name": "גוארירי ריצ'ארדי  2021 3CRU",
       "category": "international",
       "category_he": "יינות חוץ לארץ",
       "winery": "אמרונה  AMARONE",
@@ -2664,7 +2664,7 @@
       "rating": 94.0,
       "shelf_price": 145.0,
       "sale_price": 130.0,
-      "notes": "FAUSTINO  1",
+      "notes": "FAUSTINO  1 ריוחה גראנד רזרבה  משובח 5 שנות התיישנות בחבית ובבקבוק לפני היציאה לשוק",
       "image_url": "/images/wines/ריוחה - פאוסטינו 1 2016.jpg",
       "out_of_stock": false,
       "image_version": 1788896127710
@@ -2870,7 +2870,7 @@
       "sale_price": 100.0,
       "notes": "קיאנטי קלסיקו",
       "image_url": "/images/wines/קיאנטי קלאסיקו - Bindi Sergardi 2019.jpg",
-      "out_of_stock": false,
+      "out_of_stock": true,
       "image_version": 1788896127710
     },
     {
@@ -2887,7 +2887,7 @@
       "sale_price": 130.0,
       "notes": "קיאנטי קלסיקו",
       "image_url": "/images/wines/קיאנטי קלאסיקו - Fonterutoli 2021 Mazzei.png",
-      "out_of_stock": false,
+      "out_of_stock": true,
       "image_version": 1788896127710
     },
     {
@@ -3401,23 +3401,6 @@
       "image_version": 1790954217747
     },
     {
-      "id": 207,
-      "name": "גמלא שרדונה",
-      "category": "white",
-      "category_he": "לבן",
-      "winery": "יקבי הגולן",
-      "country": "ישראל",
-      "vintage": "",
-      "grape": "",
-      "rating": 92.0,
-      "shelf_price": 65.0,
-      "sale_price": 60.0,
-      "notes": "שרדונה גמלא של יקבי גולן",
-      "image_url": "/images/wines/יקבי הגולן - גמלא שרדונה.jpg",
-      "out_of_stock": false,
-      "image_version": 1790954667526
-    },
-    {
       "id": 208,
       "name": "גמלא מרלו",
       "category": "red",
@@ -3620,6 +3603,40 @@
       "image_url": "/images/wines/כמיסה - כמיסה אדום מתוק.jpg",
       "out_of_stock": false,
       "image_version": 1795802990260
+    },
+    {
+      "id": 220,
+      "name": "עברי שרדונה טוליפ",
+      "category": "white",
+      "category_he": "לבן",
+      "winery": "טוליפ",
+      "country": "ישראל",
+      "vintage": "",
+      "grape": "",
+      "rating": 90.0,
+      "shelf_price": 70.0,
+      "sale_price": 55.0,
+      "notes": "שרדונה קליל של טולים (עברי)",
+      "image_url": "/images/wines/טוליפ - עברי שרדונה טוליפ.png",
+      "out_of_stock": false,
+      "image_version": 1796464089747
+    },
+    {
+      "id": 221,
+      "name": "פאוסטינו  רזרבה 2019",
+      "category": "international",
+      "category_he": "יינות חוץ לארץ",
+      "winery": "פאוסטינו",
+      "country": "ישראל",
+      "vintage": "",
+      "grape": "",
+      "rating": 92.0,
+      "shelf_price": 165.0,
+      "sale_price": 140.0,
+      "notes": "ריוחה   רזרבה   4 שנות התיישנות בחבית ובבקבוק לפני היציאה לשוק יין חגיגת 75 שנים ליקב",
+      "image_url": "/images/wines/פאוסטינו - פאוסטינו גראן רזרבה.webp",
+      "out_of_stock": false,
+      "image_version": 1796465611818
     }
   ],
   "recommended_wine_ids": [
