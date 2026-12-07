@@ -1724,7 +1724,8 @@ function buildQuery() {
   if (minPrice) params.set('min_price', minPrice);
   const maxPrice = sanitizePrice($('maxPrice').value);
   if (maxPrice) params.set('max_price', maxPrice);
-  params.set('sort', $('sort').value);
+  const sort = $('sort').value;
+  if (sort && sort !== 'price_asc') params.set('sort', sort);
   return params.toString();
 }
 
