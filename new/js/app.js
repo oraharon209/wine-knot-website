@@ -190,9 +190,8 @@
     });
     const deal = currentDeal();
     lines.push(`סה״כ ${fmtPrice(deal.payable)}`);
-    if (deal.freeCount) {
-      lines.push(`🎁 ${giftDealCopy(deal)}`);
-    }
+    const giftLine = giftAppliedCopy(deal);
+    if (giftLine) lines.push(`🎁 בקבוק מתנה: ${giftLine}`);
     const note = clean($('orderNote').value).slice(0, 300);
     if (note) {
       lines.push('');
