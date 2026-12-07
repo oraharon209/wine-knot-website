@@ -181,26 +181,25 @@
   function buildWhatsAppMessage() {
     const items = cartItems();
     if (!items.length) return '';
-    const lines = ['שלום Wine Knot,', '', 'להלן ההזמנה שלי:', ''];
+    const lines = ['היי דורון 👋', 'אפשר להזמין את זה?', ''];
     items.forEach((item) => {
       lines.push(cartWineLabel(item));
-      if (item.winery) lines.push(`מיקב: ${item.winery}`);
-      lines.push(`   ${bottles(item.quantity)} · ${fmtPrice(item.sale_price * item.quantity)}`);
+      if (item.winery) lines.push(`יקב ${item.winery}`);
+      lines.push(`${bottles(item.quantity)} · ${fmtPrice(item.sale_price * item.quantity)}`);
       lines.push('');
     });
     const deal = currentDeal();
-    lines.push('──────────────');
-    lines.push(`סה״כ לתשלום: ${fmtPrice(deal.payable)}`);
+    lines.push(`סה״כ ${fmtPrice(deal.payable)}`);
     if (deal.freeCount) {
-      lines.push(`🎁 מבצע 12+1: ${giftDealCopy(deal)}`);
+      lines.push(`🎁 ${giftDealCopy(deal)}`);
     }
     const note = clean($('orderNote').value).slice(0, 300);
     if (note) {
       lines.push('');
-      lines.push(`הערה: ${note}`);
+      lines.push(note);
     }
     lines.push('');
-    lines.push('תודה!');
+    lines.push('תודה רבה!');
     return lines.join('\n');
   }
 
@@ -866,8 +865,8 @@
       view.querySelectorAll('.presets [data-qty]').forEach((b) => b.addEventListener('click', () => setQty(Number(b.dataset.qty))));
       setQty(1);
       $('productWa').addEventListener('click', () => {
-        const lines = ['שלום Wine Knot,', '', 'מעוניין/ת ב:', cartWineLabel({ name: w.name, vintage: w.vintage })];
-        if (w.winery) lines.push(`מיקב: ${w.winery}`);
+        const lines = ['היי דורון 👋', 'רציתי לשאול על היין הזה:', '', cartWineLabel({ name: w.name, vintage: w.vintage })];
+        if (w.winery) lines.push(`יקב ${w.winery}`);
         lines.push(fmtPrice(w.sale_price));
         window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
       });
