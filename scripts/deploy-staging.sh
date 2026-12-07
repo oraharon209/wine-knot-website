@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Publish the redesign frontend to new.wineknot.co.il without leaving production on this branch.
+# Publish the redesign into /opt/wine-knot/new, which nginx serves at wineknot.co.il.
+# The previous storefront stays in frontend/public and is served at new.wineknot.co.il.
 # Production git HEAD stays on main; nginx/compose dual-host files are overlaid from STAGING_REF.
 set -euo pipefail
 
@@ -103,10 +104,13 @@ docker image prune -f
 
 echo "Verifying origin vhosts (loopback, bypasses Cloudflare)"
 sleep 2
-APEX_CODE="$(curl -sk -o /dev/null -w '%{http_code}' -H "Host: ${ZONE_NAME}" https://127.0.0.1/ || true)"
-NEW_CODE="$(curl -sk -o /dev/null -w '%{http_code}' -H "Host: new.${ZONE_NAME}" https://127.0.0.1/ || true)"
-NEW_TITLE="$(curl -sk -H "Host: new.${ZONE_NAME}" https://127.0.0.1/ | tr '\n' ' ' | sed -n 's/.*<title>\([^<]*\)<.*/\1/p' | head -c 120 || true)"
-echo "Origin HTTPS apex Host=${ZONE_NAME} → HTTP ${APEX_CODE}"
+APEX_HTML="$(mktemp)"
+NEW_HTML="$(mktemp)"
+APEX_CODE="$(curl -sk -o "$APEX_HTML" -w '%{http_code}' -H "Host: ${ZONE_NAME}" https://127.0.0.1/ || true)"
+NEW_CODE="$(curl -sk -o "$NEW_HTML" -w '%{http_code}' -H "Host: new.${ZONE_NAME}" https://127.0.0.1/ || true)"
+APEX_TITLE="$(tr '\n' ' ' < "$APEX_HTML" | sed -n 's/.*<title>\([^<]*\)<.*/\1/p' | head -c 120 || true)"
+NEW_TITLE="$(tr '\n' ' ' < "$NEW_HTML" | sed -n 's/.*<title>\([^<]*\)<.*/\1/p' | head -c 120 || true)"
+echo "Origin HTTPS apex Host=${ZONE_NAME} → HTTP ${APEX_CODE} title=${APEX_TITLE}"
 echo "Origin HTTPS new  Host=new.${ZONE_NAME} → HTTP ${NEW_CODE} title=${NEW_TITLE}"
 dump_nginx_state() {
   "${COMPOSE[@]}" ps || true
@@ -155,9 +159,31 @@ if [ -n "$SAMPLE_PHOTO" ]; then
     fi
   done
 fi
-if ! echo "$NEW_TITLE" | grep -q 'דורון\|Wine Knot'; then
-  echo "Warning: unexpected staging title: ${NEW_TITLE}" >&2
+# Apex is the redesign; new. is the previous storefront. Fail if they are swapped back.
+if ! grep -q '/css/site.css' "$APEX_HTML" || ! echo "$APEX_TITLE" | grep -q 'הרשימה של דורון'; then
+  echo "Apex is not serving the redesign (title=${APEX_TITLE})" >&2
+  rm -f "$APEX_HTML" "$NEW_HTML"
+  dump_nginx_state
+  exit 1
 fi
+if grep -q '/css/site.css' "$NEW_HTML" || ! echo "$NEW_TITLE" | grep -q 'חנות יין אונליין'; then
+  echo "new.${ZONE_NAME} is not serving the previous storefront (title=${NEW_TITLE})" >&2
+  rm -f "$APEX_HTML" "$NEW_HTML"
+  dump_nginx_state
+  exit 1
+fi
+for HOST in "${ZONE_NAME}" "new.${ZONE_NAME}"; do
+  ADMIN_MARK="$(curl -sk -H "Host: ${HOST}" https://127.0.0.1/admin.html || true)"
+  if ! printf '%s' "$ADMIN_MARK" | grep -q "const API = '/api/admin'"; then
+    echo "Admin page missing on ${HOST}" >&2
+    rm -f "$APEX_HTML" "$NEW_HTML"
+    dump_nginx_state
+    exit 1
+  fi
+  echo "Admin page ok on ${HOST}"
+done
+rm -f "$APEX_HTML" "$NEW_HTML"
 
-echo "Staging published from $STAGING_REF → https://new.${ZONE_NAME}"
-echo "Apex still serves $(run_git rev-parse --short HEAD) ($(run_git rev-parse --abbrev-ref HEAD))"
+echo "Redesign from $STAGING_REF → https://${ZONE_NAME}"
+echo "Previous storefront → https://new.${ZONE_NAME}"
+echo "Git HEAD stays $(run_git rev-parse --short HEAD) ($(run_git rev-parse --abbrev-ref HEAD))"
