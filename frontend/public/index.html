@@ -1383,9 +1383,8 @@ function buildCartWhatsAppMessage() {
 
   const deal = currentDeal();
   lines.push(`סה״כ ${formatPrice(deal.payable)}`);
-  if (deal.freeCount) {
-    lines.push(`🎁 ${giftDealCopy(deal)}`);
-  }
+  const giftLine = giftAppliedCopy(deal);
+  if (giftLine) lines.push(`🎁 בקבוק מתנה: ${giftLine}`);
   lines.push('');
   lines.push('תודה רבה!');
 
