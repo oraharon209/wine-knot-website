@@ -1367,9 +1367,8 @@ function buildCartWhatsAppMessage() {
   if (!items.length) return '';
 
   const lines = [
-    'שלום Wine Knot,',
-    '',
-    'להלן ההזמנה שלי:',
+    'היי דורון 👋',
+    'אפשר להזמין את זה?',
     '',
   ];
 
@@ -1378,19 +1377,18 @@ function buildCartWhatsAppMessage() {
     const winery = (item.winery || '').trim();
     const lineTotal = item.sale_price * item.quantity;
     lines.push(label);
-    if (winery) lines.push(`מיקב: ${winery}`);
-    lines.push(`   ${formatBottleQty(item.quantity)} · ${formatPrice(lineTotal)}`);
+    if (winery) lines.push(`יקב ${winery}`);
+    lines.push(`${formatBottleQty(item.quantity)} · ${formatPrice(lineTotal)}`);
     lines.push('');
   });
 
   const deal = currentDeal();
-  lines.push('──────────────');
-  lines.push(`סה״כ לתשלום: ${formatPrice(deal.payable)}`);
+  lines.push(`סה״כ ${formatPrice(deal.payable)}`);
   if (deal.freeCount) {
-    lines.push(`🎁 מבצע 12+1: ${giftDealCopy(deal)}`);
+    lines.push(`🎁 ${giftDealCopy(deal)}`);
   }
   lines.push('');
-  lines.push('תודה!');
+  lines.push('תודה רבה!');
 
   return lines.join('\n');
 }
@@ -1891,12 +1889,12 @@ async function openModal(id) {
       const label = cartWineLabel({ name: w.name, vintage: w.vintage || '' });
       const winery = (w.winery || '').trim();
       const lines = [
-        'שלום Wine Knot,',
+        'היי דורון 👋',
+        'רציתי לשאול על היין הזה:',
         '',
-        'מעוניין/ת ב:',
         label,
       ];
-      if (winery) lines.push(`מיקב: ${winery}`);
+      if (winery) lines.push(`יקב ${winery}`);
       lines.push(formatPrice(w.sale_price));
       const msg = encodeURIComponent(lines.join('\n'));
       window.open(`https://wa.me/${CONTACT.whatsapp}?text=${msg}`, '_blank', 'noopener,noreferrer');
