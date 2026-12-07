@@ -8,10 +8,10 @@
   <link rel="canonical" href="https://wineknot.co.il/accessibility.html">
   <meta name="theme-color" content="#eeebe5">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/site.css?v=6">
-  <link rel="stylesheet" href="/css/compliance.css?v=6">
+  <link rel="stylesheet" href="/css/site.css?v=12">
+  <link rel="stylesheet" href="/css/compliance.css?v=7">
   <script>
     (function () {
       try {
@@ -31,7 +31,10 @@
     <div class="container">
       <div class="header-row">
         <a class="brand" href="/" aria-label="Wine Knot — דף הבית">
-          <img class="brand-mark" src="/favicon.png" width="36" height="36" alt="">
+          <picture>
+            <source type="image/webp" srcset="/images/brand-mark.webp">
+            <img class="brand-mark" src="/images/brand-mark.png" width="36" height="36" alt="" decoding="async">
+          </picture>
           <span class="brand-name">Wine Knot<small>חנות יין · חיפה</small></span>
         </a>
         <a class="btn btn-quiet" href="/">חזרה לחנות</a>

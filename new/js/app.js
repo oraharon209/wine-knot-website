@@ -619,7 +619,7 @@
   }
   function scoreHtml(w, large = false) {
     if (!w.rating) return '';
-    return `<span class="score${large ? ' score-lg' : ''}" role="img" aria-label="ציון Wine Knot ${w.rating}"><span class="score-n">${w.rating}</span><span class="score-l">${large ? 'ציון Wine Knot' : 'ציון'}</span></span>`;
+    return `<span class="score${large ? ' score-lg' : ''}" role="img" aria-label="ציון Wine Knot ${w.rating}"><span class="score-l">${large ? 'ציון Wine Knot' : 'ציון'}</span><span class="score-n num">${w.rating}</span></span>`;
   }
   function priceHtml(w, cls = 'price') {
     const disc = discountPct(w.shelf_price, w.sale_price);
@@ -635,6 +635,7 @@
         <div class="card-media">
           ${imgHtml(w, { eager })}
           ${rec ? `<span class="knot">${icon('knot')}מומלץ</span>` : ''}
+          ${scoreHtml(w)}
           ${w.out_of_stock ? '<span class="tag tag-oos">אזל מהמלאי</span>' : ''}
         </div>
         <div class="card-body">
@@ -642,7 +643,6 @@
           <h3 class="card-title"><a href="/wine/${esc(w.id)}" data-wine="${esc(w.id)}">${esc(w.name)}</a></h3>
           ${w.notes ? `<p class="note">${esc(w.notes)}</p>` : ''}
           <div class="card-foot">
-            ${scoreHtml(w)}
             ${priceHtml(w)}
           </div>
           <div class="card-actions">
@@ -654,13 +654,15 @@
   function pickHtml(w, i) {
     return `
       <article class="pick" data-id="${esc(w.id)}">
-        <div class="pick-media">${imgHtml(w, { eager: i < 3 })}</div>
+        <div class="pick-media">
+          ${imgHtml(w, { eager: i < 3 })}
+          ${scoreHtml(w)}
+        </div>
         <div class="pick-body">
           <div class="card-meta">${metaParts(w).map((p) => `<span>${esc(p)}</span>`).join('')}</div>
           <h3 class="pick-title"><a href="/wine/${esc(w.id)}" data-wine="${esc(w.id)}">${esc(w.name)}</a></h3>
           ${w.notes ? `<p class="note">${esc(w.notes)}</p>` : ''}
           <div class="pick-foot">
-            ${scoreHtml(w)}
             ${priceHtml(w)}
           </div>
           <div class="card-actions">${addButtonsHtml(w)}</div>
@@ -688,7 +690,7 @@
                 <div class="l-sub">${sub}</div>
               </td>
               <td class="l-note-cell"><div class="l-note">${esc(w.notes || '')}</div></td>
-              <td class="l-score num">${w.rating || ''}</td>
+              <td class="l-score">${scoreHtml(w)}</td>
               <td class="l-price num">${fmtPrice(w.sale_price)}${disc ? `<s aria-label="מחיר מדף ${fmtPrice(w.shelf_price)}">${fmtPrice(w.shelf_price)}</s>` : ''}</td>
               <td class="l-act">${addButtonsHtml(w, { compact: true, name: w.name })}</td>
             </tr>`;
@@ -713,13 +715,15 @@
     aside.hidden = false;
     host.innerHTML = picks.map((w, i) => `
       <a class="hero-feat" href="/wine/${esc(w.id)}" data-wine="${esc(w.id)}">
-        <div class="hero-feat-media">${imgHtml(w, { eager: i === 0, alt: '' })}</div>
+        <div class="hero-feat-media">
+          ${imgHtml(w, { eager: i === 0, alt: '' })}
+          ${scoreHtml(w)}
+        </div>
         <div class="hero-feat-body">
           <div class="hero-feat-meta">${metaParts(w).map((p) => esc(p)).join(' · ')}</div>
           <h3 class="hero-feat-title">${esc(w.name)}</h3>
           ${w.notes ? `<p class="hero-feat-note">${esc(w.notes)}</p>` : ''}
         </div>
-        ${scoreHtml(w)}
       </a>`).join('');
   }
 
