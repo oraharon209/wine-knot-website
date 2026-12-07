@@ -181,7 +181,7 @@
   function buildWhatsAppMessage() {
     const items = cartItems();
     if (!items.length) return '';
-    const lines = ['היי דורון 👋', 'אפשר להזמין את זה?', ''];
+    const lines = ['היי דורון, הנה ההזמנה שלי:', ''];
     items.forEach((item) => {
       lines.push(cartWineLabel(item));
       if (item.winery) lines.push(`יקב ${item.winery}`);
