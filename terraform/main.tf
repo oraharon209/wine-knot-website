@@ -4,19 +4,19 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
     http = {
       source  = "hashicorp/http"
-      version = "~> 3.0"
+      version = "~> 3.6"
     }
     random = {
       source  = "hashicorp/random"
-      version = "~> 3.0"
+      version = "~> 3.9"
     }
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = "~> 4.0"
+      version = "~> 5.0"
     }
   }
 }
@@ -163,7 +163,10 @@ resource "aws_instance" "web" {
   }
 
   lifecycle {
-    ignore_changes = [ami]
+    # ami: don't replace the box on every Ubuntu image publish.
+    # user_data: provider 6 stores it in clear text instead of a hash, which
+    # would otherwise plan a replacement. Bootstrap already ran; deploys use SSM.
+    ignore_changes = [ami, user_data]
   }
 }
 

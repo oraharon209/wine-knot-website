@@ -134,8 +134,8 @@ docker compose down
 | Service | Image | Built by you? |
 |---------|-------|---------------|
 | **backend** | `wine-knot-backend:latest` | Yes — only custom image |
-| mysql | `mysql:8.0` | No — official Docker Hub |
-| nginx | `nginx:alpine` | No — frontend is mounted as files |
+| mysql | `mysql:8.4.13` | No — official Docker Hub (8.4 LTS) |
+| nginx | `nginx:1.31.11-alpine` | No — frontend is mounted as files |
 
 Old dangling `<none>` images from rebuilds are safe to remove:
 

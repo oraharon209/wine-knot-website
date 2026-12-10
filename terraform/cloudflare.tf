@@ -26,16 +26,24 @@ locals {
 }
 
 data "cloudflare_zone" "main" {
-  name = var.cloudflare_zone
+  filter = {
+    name = var.cloudflare_zone
+  }
 }
 
-resource "cloudflare_record" "apex" {
+resource "cloudflare_dns_record" "apex" {
   zone_id = data.cloudflare_zone.main.id
-  name    = var.cloudflare_subdomain == "@" ? "@" : var.cloudflare_subdomain
+  # Provider 5 requires the full hostname. Proxied records use ttl 1 (automatic).
+  name    = var.cloudflare_subdomain == "@" ? var.cloudflare_zone : "${var.cloudflare_subdomain}.${var.cloudflare_zone}"
   content = aws_eip.web.public_ip
   type    = "A"
   proxied = var.cloudflare_proxied
   ttl     = 1
+}
+
+moved {
+  from = cloudflare_record.apex
+  to   = cloudflare_dns_record.apex
 }
 
 # cloudflare_zone_settings_override fails on destroy (read-only prefetch_preload).
