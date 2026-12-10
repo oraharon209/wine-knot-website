@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const pool = require('./config/db');
 const migrate = require('./migrate');
 const winesRouter = require('./routes/wines');
 const categoriesRouter = require('./routes/categories');
@@ -25,8 +26,14 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '2mb' }));
 
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'wine-knot-api' });
+app.get('/api/health', async (_req, res) => {
+  try {
+    await pool.query('SELECT 1');
+    res.json({ status: 'ok', service: 'wine-knot-api' });
+  } catch (err) {
+    console.error('Health check failed:', err.code || err.message);
+    res.status(503).json({ status: 'degraded', service: 'wine-knot-api' });
+  }
 });
 
 app.use('/api/wines', winesRouter);

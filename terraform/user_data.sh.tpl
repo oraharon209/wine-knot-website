@@ -159,4 +159,9 @@ chmod 755 /usr/local/bin/wine-knot-refresh-secrets
 log "Starting Docker Compose"
 docker compose -f docker-compose.yml -f docker-compose.production.yml up -d --build
 
+if [ -f "$APP_DIR/scripts/install-boot-heal.sh" ]; then
+  log "Installing boot heal"
+  bash "$APP_DIR/scripts/install-boot-heal.sh" || log "WARN: boot heal install failed"
+fi
+
 log "Bootstrap complete"
