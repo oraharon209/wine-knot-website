@@ -1,0 +1,119 @@
+name: Recover shop
+
+# Bring wineknot.co.il and new.wineknot.co.il back when the wine list is empty.
+# Actions → Recover shop → Run workflow.
+#
+#   check    report whether both sites serve wines. Changes nothing.
+#   heal     start stopped containers, log in to MySQL once (refills the login
+#            cache that a reboot clears), and restart the backend.
+#   rebuild  reset the server to origin/main and rebuild the backend there.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do on the production server
+        type: choice
+        default: check
+        options:
+          - check
+          - heal
+          - rebuild
+
+concurrency:
+  group: recover-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    name: ${{ inputs.action }} production
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'eu-north-1' }}
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Run on the server
+        env:
+          ACTION: ${{ inputs.action }}
+        run: |
+          set -euo pipefail
+
+          case "$ACTION" in
+            check|heal|rebuild) ;;
+            *)
+              echo "Unknown action: $ACTION"
+              exit 1
+              ;;
+          esac
+
+          INSTANCE_ID="${{ secrets.EC2_INSTANCE_ID }}"
+          if [ -z "$INSTANCE_ID" ]; then
+            echo "EC2_INSTANCE_ID secret is not set"
+            exit 1
+          fi
+
+          # A click means the shop is down now, so heal does not wait.
+          REMOTE=$(cat <<'SCRIPT'
+          bash -lc 'set -uo pipefail
+          export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          export HEAL_WAIT=0
+          APP_DIR=/opt/wine-knot
+          cd "$APP_DIR"
+          sudo -u ubuntu git fetch origin
+          sudo -u ubuntu git checkout origin/main -- scripts/recover.sh scripts/install-boot-heal.sh || exit 1
+          bash scripts/install-boot-heal.sh || echo "WARN: boot heal install failed"
+          bash scripts/recover.sh __ACTION__'
+          SCRIPT
+          )
+          REMOTE="${REMOTE//__ACTION__/${ACTION}}"
+
+          COMMAND_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --comment "Wine Knot recover (${ACTION})" \
+            --timeout-seconds 1200 \
+            --parameters "$(jq -n --arg cmd "$REMOTE" '{commands: [$cmd]}')" \
+            --query "Command.CommandId" \
+            --output text)
+
+          echo "SSM command: $COMMAND_ID"
+
+          for _ in $(seq 1 90); do
+            STATUS=$(aws ssm get-command-invocation \
+              --command-id "$COMMAND_ID" \
+              --instance-id "$INSTANCE_ID" \
+              --query "Status" \
+              --output text 2>/dev/null || echo "Pending")
+
+            case "$STATUS" in
+              Success)
+                aws ssm get-command-invocation \
+                  --command-id "$COMMAND_ID" \
+                  --instance-id "$INSTANCE_ID" \
+                  --query "StandardOutputContent" \
+                  --output text
+                exit 0
+                ;;
+              Failed|Cancelled|TimedOut)
+                aws ssm get-command-invocation \
+                  --command-id "$COMMAND_ID" \
+                  --instance-id "$INSTANCE_ID"
+                exit 1
+                ;;
+              *)
+                sleep 10
+                ;;
+            esac
+          done
+
+          echo "Timed out waiting for SSM command $COMMAND_ID"
+          exit 1

@@ -11,6 +11,11 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'wineknot',
   password,
   database: process.env.DB_NAME || 'wineknot',
+  // MySQL empties its login cache on every restart, and the first login after
+  // that needs the server's RSA key. mysql2 >= 3.26 refuses to fetch it over
+  // plain TCP, so a reboot left the API unable to connect. The DB port is only
+  // reachable on the private compose network, which makes fetching it safe.
+  allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL !== 'false',
   waitForConnections: true,
   connectionLimit: 10,
 });

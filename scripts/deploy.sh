@@ -36,4 +36,17 @@ else
 fi
 docker image prune -f
 
+# Survives the next reboot even if this checkout is later reset.
+if [ -f scripts/install-boot-heal.sh ]; then
+  bash scripts/install-boot-heal.sh || echo "WARN: boot heal install failed"
+fi
+
+# Containers can be "up" while the backend crash-loops, so only a served wine
+# list on both storefronts counts as a successful deploy.
+for _ in $(seq 1 24); do
+  bash scripts/recover.sh check >/dev/null 2>&1 && break
+  sleep 5
+done
+bash scripts/recover.sh check
+
 echo "Deploy complete: $(git rev-parse --short HEAD)"
